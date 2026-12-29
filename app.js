@@ -149,8 +149,7 @@ function intro() {
   scrollTo(0, 0); H.classList.add('lock');
   const v = el('div', 'intro', `<div class="bg"></div><h2>${G.call}宛ての、<br>お届けものです。</h2>
     <div class="card"><p class="hd"><span>${G.sash}さま</span><span>${G.day}のぶん</span></p>
-    <div class="pit"><p class="o">誕生日<br>おめでとう</p><p class="zai">ございました！</p><canvas aria-label="指でけずると、文字が出てきます"></canvas></div>
-    <p class="ftx">肩叩き券${TOTAL}枚つき</p></div>
+    <div class="pit"><p class="o">誕生日<br>おめでとう</p><p class="zai">ございました！</p><canvas aria-label="指でけずると、文字が出てきます"></canvas></div></div>
     <p class="tip">銀色のところを、指でゴシゴシ<br>けずってください。</p><button class="skip" type="button">とばす</button>`);
   v.setAttribute('role', 'dialog'); v.setAttribute('aria-modal', 'true'); v.setAttribute('aria-label', 'お祝いのカード');
   v.style.setProperty('--ih', innerHeight + 'px'); document.body.append(v);
