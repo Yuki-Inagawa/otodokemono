@@ -235,15 +235,15 @@ async function rip(stub) {
   if (busy) return; busy = true; const r = stub.getBoundingClientRect(), from = stub.style.transform || 'none'; snd.zubaa(); buzz([20, 20, 40]); fx.bits(r.left, r.top + r.height / 2, 22); ono('ビリッ！', clamp(r.left - 40, 120, innerWidth - 120), clamp(r.top + 40, 60, innerHeight - 60), { size: 66 });
   if (!RM) { anim(stub, [{ transform: from, opacity: 1 }, { transform: `translate(${innerWidth * .4}px,-140px) rotate(80deg)`, opacity: 1, offset: .5 }, { transform: `translate(${innerWidth * .6}px,260px) rotate(190deg)`, opacity: 0 }], { duration: 820, easing: 'ease-out', fill: 'forwards' }); } else stub.style.visibility = 'hidden';
   await wait(RM ? 100 : 820);
-  const n = nextNo(); S.used.push({ n, at: Date.now() }); save(); busy = false; start(n);
+  busy = false; modal($('#ask'), true, $('#yes'));   // ちぎったあとで、息子がいるか聞く。いなければ券は元どおり
 }
 const restore = () => { const u = S.used.pop(); save(); draw(); return u; };
 $('#undo').onclick = () => { restore(); snd.pi(false); };
 let backTo = null;
 const modal = (n, on, focus) => { n.hidden = !on; H.classList.toggle('lock', on); [...document.body.children].forEach(c => { if (c !== n && !/SCRIPT|CANVAS/.test(c.tagName)) c.inert = on; }); if (on) { backTo = document.activeElement; focus.focus({ preventScroll: true }); } else if (backTo && backTo.isConnected) backTo.focus({ preventScroll: true }); };
-$('#use').onclick = () => modal($('#ask'), true, $('#yes'));
-$('#no').onclick = () => modal($('#ask'), false);
-$('#yes').onclick = () => { modal($('#ask'), false); const s = $('.stub'); if (s) rip(s); };
+$('#use').onclick = () => { const s = $('.stub'); if (s) rip(s); };
+$('#no').onclick = () => { modal($('#ask'), false); draw(); };
+$('#yes').onclick = () => { modal($('#ask'), false); const n = nextNo(); if (n < 0) return; S.used.push({ n, at: Date.now() }); save(); start(n); };
 
 /* ---------- 肩叩き中 ---------- */
 let run = null, lock = null;
