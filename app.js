@@ -162,7 +162,7 @@ function intro() {
   if (!RM) anim(card, [{ transform: 'translateY(60px) rotate(-4deg)', opacity: 0 }, { transform: 'none', opacity: 1 }], { duration: 520, fill: 'backwards' });
 
   const c = cv.getContext && cv.getContext('2d'); if (!c) return;
-  const W = cv.offsetWidth, Hh = cv.offsetHeight, d = Math.min(2, devicePixelRatio || 1), N = 11, nx = Math.ceil(W / N), ny = Math.ceil(Hh / N), hit = new Uint8Array(nx * ny), R = 25;
+  const W = cv.offsetWidth, Hh = cv.offsetHeight, d = Math.min(2, devicePixelRatio || 1), N = 11, nx = Math.ceil(W / N), ny = Math.ceil(Hh / N), hit = new Uint8Array(nx * ny), R = 30;
   cv.width = W * d; cv.height = Hh * d; c.setTransform(d, 0, 0, d, 0, 0);
   const paint = () => {
     c.globalCompositeOperation = 'source-over'; c.fillStyle = '#C4C0B7'; c.fillRect(0, 0, W, Hh); c.strokeStyle = '#B1ACA1'; c.lineWidth = 3;
@@ -178,7 +178,7 @@ function intro() {
     c.globalCompositeOperation = 'destination-out'; c.lineCap = 'round'; c.lineWidth = R * 2; c.beginPath(); c.moveTo(a.x, a.y); c.lineTo(b.x + .1, b.y); c.stroke();
     const m = Math.max(1, Math.ceil(Math.hypot(b.x - a.x, b.y - a.y) / 6));
     for (let k = 0; k <= m; k++) { const x = a.x + (b.x - a.x) * k / m, y = a.y + (b.y - a.y) * k / m; for (let j = Math.max(0, (y - R) / N | 0); j <= Math.min(ny - 1, (y + R) / N | 0); j++) for (let i = Math.max(0, (x - R) / N | 0); i <= Math.min(nx - 1, (x + R) / N | 0); i++) if (!hit[j * nx + i] && Math.hypot((i + .5) * N - x, (j + .5) * N - y) < R) { hit[j * nx + i] = 1; n++; } }
-    if (!fin && n / hit.length > .5) { fin = true; reveal(); }
+    if (!fin && n / hit.length > .42) { fin = true; reveal(); }
   };
   cv.onpointerdown = e => { if (fin) return; e.preventDefault(); touched = true; hand.remove(); down = true; try { cv.setPointerCapture(e.pointerId); } catch (_) {} p0 = at(e); rub(p0, p0); };
   cv.onpointermove = e => { if (!down || fin) return; const es = e.getCoalescedEvents ? e.getCoalescedEvents() : []; (es.length ? es : [e]).forEach(q => { const p = at(q); rub(p0, p); p0 = p; }); const t = performance.now(); if (t - tS > 45) { tS = t; snd.kosu(); fx.shave(e.clientX, e.clientY); buzz(6); } };
