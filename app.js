@@ -189,9 +189,9 @@ function intro() {
     anim(cv, [{ opacity: 1 }, { opacity: 0 }], { duration: 260, fill: 'forwards' }); snd.wa(); tip.style.visibility = 'hidden';
     v.querySelector('.skip').hidden = true;
     await wait(1150); if (over) return;                       // 「誕生日おめでとう」を読ませて、間をとる
-    v.querySelector('.o').style.transform = 'translateY(-26px)';
-    zai.style.opacity = 1; zai.style.transform = 'translate(-50%,0) rotate(-5deg)'; snd.don(); buzz(60);
-    if (!RM) anim(zai, [{ transform: 'translate(-50%,0) scale(3) rotate(-16deg)', opacity: 0 }, { transform: 'translate(-50%,0) scale(.9) rotate(-5deg)', opacity: 1, offset: .6 }, { transform: 'translate(-50%,0) rotate(-5deg)' }], { duration: 300, easing: 'cubic-bezier(.5,0,.75,0)' });
+    v.querySelector('.o').style.transform = 'translateY(-44px)';
+    zai.style.opacity = 1; zai.style.transform = 'translate(-50%,0) rotate(-3deg)'; snd.don(); buzz(60);
+    if (!RM) anim(zai, [{ transform: 'translate(-50%,0) scale(3) rotate(-16deg)', opacity: 0 }, { transform: 'translate(-50%,0) scale(.9) rotate(-3deg)', opacity: 1, offset: .6 }, { transform: 'translate(-50%,0) rotate(-3deg)' }], { duration: 300, easing: 'cubic-bezier(.5,0,.75,0)' });
     setTimeout(() => shake(card), 170); h2.innerHTML = `${G.day}の、<br>お祝いです。`;
     await wait(620); if (over) return; fx.crackers(); const r = card.getBoundingClientRect(); ono('パーン！', innerWidth / 2, Math.min(innerHeight - 70, r.bottom + 60), { size: 68, color: KIN });
     await wait(1900); if (over) return; fly(card);
